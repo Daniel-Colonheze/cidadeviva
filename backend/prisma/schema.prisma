@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum CategoriaProblema {
+  BURACO
+  ILUMINACAO
+  LIXO
+  BUEIRO
+  CALCADA_DANIFICADA
+  SINALIZACAO
+  ARVORE_CAIDA
+  VAZAMENTO_AGUA
+  OUTRO
+}
+
+enum StatusProblema {
+  ABERTO
+  EM_ANALISE
+  EM_EXECUCAO
+  RESOLVIDO
+}
+
+model Problema {
+  id                Int                @id @default(autoincrement())
+  categoria         CategoriaProblema
+  descricao         String
+  fotoUrl           String
+  fotoResolucaoUrl  String?
+  status            StatusProblema     @default(ABERTO)
+  latitude          Float
+  longitude         Float
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+}
+
+model Admin {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
