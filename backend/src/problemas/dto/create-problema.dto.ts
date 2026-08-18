@@ -4,9 +4,7 @@ import {
   IsLatitude,
   IsLongitude,
   IsNotEmpty,
-  IsOptional,
   IsString,
-  MaxLength,
 } from 'class-validator';
 
 export class CreateProblemaDto {
@@ -15,12 +13,7 @@ export class CreateProblemaDto {
 
   @IsString()
   @IsNotEmpty()
-  @MaxLength(1000)
   descricao: string;
-
-  @IsOptional()
-  @IsString()
-  fotoUrl?: string;
 
   @IsLatitude()
   latitude: number;

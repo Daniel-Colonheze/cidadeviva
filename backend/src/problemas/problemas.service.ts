@@ -7,12 +7,12 @@ import { UpdateStatusDto } from './dto/update-status.dto.js';
 export class ProblemasService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(createProblemaDto: CreateProblemaDto) {
+  async create(createProblemaDto: CreateProblemaDto, fotoUrl: string) {
     return this.prisma.problema.create({
       data: {
         categoria: createProblemaDto.categoria,
         descricao: createProblemaDto.descricao,
-        fotoUrl: createProblemaDto.fotoUrl ?? '',
+        fotoUrl,
         latitude: createProblemaDto.latitude,
         longitude: createProblemaDto.longitude,
       },
